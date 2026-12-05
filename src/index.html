@@ -40,10 +40,45 @@
 .adminEntry{position:fixed;right:18px;bottom:18px;z-index:85;background:#17191b;color:#fff;border:1px solid #777;padding:10px 14px;font-size:10px;letter-spacing:.1em;cursor:pointer}.adminShell{display:none;min-height:100vh;background:#f3f3f1;padding:34px 0 70px}.adminShell.active{display:block}.adminHead{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:25px}.adminHead h1{font:700 30px Manrope;margin:0}.adminCard{background:#fff;border:1px solid #e2e3e1;padding:22px;margin:14px 0}.adminForm{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.detailedForm .formSection{grid-column:1/-1;font:700 15px Manrope;border-bottom:1px solid #e5e5e5;padding:14px 0 8px;margin:4px 0}.adminSteps{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 16px}.adminSteps span{background:#f2f2f2;padding:7px 11px;font-size:11px}.formHint{grid-column:1/-1;color:#777;font-size:12px}.adminForm input,.adminForm select,.adminForm textarea{width:100%;height:42px;border:1px solid #ddd;padding:8px 10px;background:#fff}.adminForm textarea{height:70px;grid-column:1/-1}.adminList{display:grid;gap:8px}.adminRow{display:flex;justify-content:space-between;gap:12px;align-items:center;border:1px solid #eee;padding:12px}.adminLogin{max-width:420px;margin:12vh auto;background:white;border:1px solid #ddd;padding:28px}.adminLogin input{width:100%;height:46px;border:1px solid #ddd;padding:10px;margin:12px 0}.adminMsg{font-size:12px;color:#986f40;margin-top:10px}.adminTag{font-size:10px;color:#777}@media(max-width:650px){.adminForm{grid-template-columns:1fr 1fr}.adminHead{align-items:flex-start;flex-direction:column}.adminRow{align-items:flex-start;flex-direction:column}}
 </style>
 
+<style>
+/* ESKA admin — Necdet Balaban dashboard visual parity */
+.adminShell{background:#101112!important;color:#f5f5f3!important;padding:24px 0 70px!important;min-height:100vh}
+.adminShell .wrap{max-width:1280px}
+.adminShell .adminHead{background:#191b1d;border:1px solid #292c2e;padding:20px 22px;margin:0 0 14px}
+.adminShell .adminHead h1{color:#f7f7f5;font-size:25px}
+.adminShell .adminHead .eyebrow,.adminShell .adminTag{color:#a3a6a8}
+.adminShell .adminCard{background:#191b1d;border:1px solid #292c2e;color:#f4f4f2;padding:20px;margin:12px 0}
+.adminShell .adminCard h2,.adminShell .formSection{color:#f5f5f3}
+.adminShell .adminSteps span{background:#25282a;border:1px solid #34383a;color:#d7d9da}
+.adminShell .adminForm input,.adminShell .adminForm select,.adminShell .adminForm textarea{background:#111315;color:#f4f4f2;border:1px solid #34383a}
+.adminShell .adminForm input::placeholder,.adminShell .adminForm textarea::placeholder{color:#92979a}
+.adminShell .adminForm select option{background:#17191b;color:#fff}
+.adminShell .formHint,.adminShell .muted{color:#a1a5a8}
+.adminShell .adminRow{background:#141618;border-color:#303436;color:#f5f5f3}
+.adminShell .adminLogin{background:#191b1d;border:1px solid #303436;color:#f5f5f3}
+.adminShell .adminLogin input{background:#111315;color:#fff;border-color:#34383a}
+.adminShell .adminMsg{color:#d7bd86}
+.adminShell .panelRow{background:#141618;border-color:#303436;color:#eee}
+.adminShell .uploadBox{background:#141618;border-color:#444;color:#eee}
+.adminShell .btn.light{background:#242729;color:#f4f4f2;border-color:#414649}
+.adminShell .btn.dark{background:#b9a77f;color:#111}
+.adminStats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 14px}
+.adminStat{position:relative;overflow:hidden;background:#191b1d;border:1px solid #292c2e;min-height:82px;padding:14px 16px}
+.adminStat:after{content:"";position:absolute;right:-16px;top:-25px;width:90px;height:90px;border:1px solid #ffffff0d;border-radius:24px;transform:rotate(35deg)}
+.adminStatLabel{font-size:9px;letter-spacing:.17em;text-transform:uppercase;color:#a4a8aa}
+.adminStatValue{font:800 23px/1.2 Manrope;color:#f7f7f5;margin:7px 0 3px}
+.adminStatNote{font-size:9px;color:#969b9e}
+@media(max-width:650px){.adminStats{grid-template-columns:1fr}.adminStat{min-height:70px}.adminShell .adminHead{padding:16px}}
+</style>
 <section class="adminShell" id="adminShell"><div class="wrap">
 <div class="adminHead"><div><div class="micro eyebrow">ESKA OTOMOTİV</div><h1>İlan Yönetimi</h1><div class="adminTag">Yalnızca yetkili yönetici erişebilir</div></div><div><button class="btn light" id="adminHome">Siteye dön</button> <button class="btn dark" id="adminLogout">Çıkış yap</button></div></div>
 <div class="adminLogin" id="adminLogin"><h2 style="font:700 23px Manrope;margin:0">Yönetici girişi</h2><p class="muted">Devam etmek için yönetici şifresini girin.</p><form id="adminLoginForm"><input id="adminPassword" type="password" autocomplete="current-password" placeholder="Yönetici şifresi" required><button class="btn dark" style="width:100%">GİRİŞ YAP</button></form><div class="adminMsg" id="loginMsg"></div></div>
-<div id="adminDashboard" style="display:none"><div class="adminCard"><div class="micro eyebrow">YENİ İLAN</div><h2 style="font:650 21px Manrope;margin:5px 0 16px">Araç ekle</h2>
+<div id="adminDashboard" style="display:none">
+<div class="adminStats" aria-label="İlan istatistikleri">
+<div class="adminStat"><div class="adminStatLabel">Toplam İlan</div><div class="adminStatValue" id="adminStatTotal">0</div><div class="adminStatNote">Portföydeki araçlar</div></div>
+<div class="adminStat"><div class="adminStatLabel">Öne Çıkan</div><div class="adminStatValue" id="adminStatFeatured">0</div><div class="adminStatNote">Vitrin ilanları</div></div>
+<div class="adminStat"><div class="adminStatLabel">Marka Çeşitliliği</div><div class="adminStatValue" id="adminStatBrands">0</div><div class="adminStatNote">Portföydeki farklı marka</div></div>
+</div><div class="adminCard"><div class="micro eyebrow">YENİ İLAN</div><h2 style="font:650 21px Manrope;margin:5px 0 16px">Araç ekle</h2>
 <div class="adminSteps"><span>1 · Araç</span><span>2 · Teknik</span><span>3 · Durum</span><span>4 · Fotoğraf</span></div>
 <form id="vehicleForm" class="adminForm detailedForm">
 <h3 class="formSection">İlan bilgileri</h3>
@@ -85,9 +120,9 @@ function render(){let a=filtered(),pages=Math.max(1,Math.ceil(a.length/per));pag
 
 async function fetchVehicles(){try{const r=await fetch("/api/vehicles",{cache:"no-store"});if(!r.ok)return;const data=await r.json();if(JSON.stringify(data)!==JSON.stringify(stock)){stock=data;brandsRefresh();render();if($("adminDashboard").style.display!=="none")renderAdminList();}}catch(e){}}
 function brandsRefresh(){const b=$("brand");if(!b)return;const old=b.value;b.innerHTML='<option value="">Tüm markalar</option>';[...new Set(stock.map(x=>x.brand))].sort().forEach(v=>{const o=document.createElement("option");o.value=v;o.textContent=v;b.append(o)});b.value=old;}
-function adminShow(){$("home").style.display="none";$("detailPage").classList.remove("active");$("adminShell").classList.add("active");window.scrollTo(0,0);checkAdmin();}
+function renderAdminStats(){const total=Array.isArray(stock)?stock.length:0;const featured=(stock||[]).filter(x=>x.featured===true||String(x.cat||"").toLocaleLowerCase("tr-TR").includes("öne çıkan")).length;const brands=new Set((stock||[]).map(x=>String(x.brand||"").trim()).filter(Boolean)).size;$("adminStatTotal").textContent=total;$("adminStatFeatured").textContent=featured;$("adminStatBrands").textContent=brands;}\nfunction adminShow(){$("home").style.display="none";$("detailPage").classList.remove("active");$("adminShell").classList.add("active");window.scrollTo(0,0);checkAdmin();}
 async function checkAdmin(){try{const r=await fetch("/api/admin/session");const d=await r.json();$("adminLogin").style.display=d.authenticated?"none":"block";$("adminDashboard").style.display=d.authenticated?"block":"none";if(d.authenticated)renderAdminList();}catch(e){$("loginMsg").textContent="Bağlantı hatası.";}}
-async function renderAdminList(){const host=$("adminList");$("adminCount").textContent=stock.length+" ilan";host.innerHTML=stock.length?stock.map(x=>'<div class="adminRow"><div><b>'+escapeHtml(x.title)+'</b><div class="adminTag">'+fmt(x.price)+' · '+x.year+' · '+Number(x.km).toLocaleString("tr-TR")+' km</div></div><div class="adminActions"><button class="btn light" data-edit="'+x.id+'">Düzenle</button><button class="btn light" data-del="'+x.id+'">İlanı sil</button></div></div>').join(""):'<div class="empty">Henüz ilan eklenmemiş. Sitede 0 ilan görünüyor.</div>';host.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>deleteVehicle(b.dataset.del));host.querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>editVehicle(b.dataset.edit));}
+async function renderAdminList(){renderAdminStats();const host=$("adminList");$("adminCount").textContent=stock.length+" ilan";host.innerHTML=stock.length?stock.map(x=>'<div class="adminRow"><div><b>'+escapeHtml(x.title)+'</b><div class="adminTag">'+fmt(x.price)+' · '+x.year+' · '+Number(x.km).toLocaleString("tr-TR")+' km</div></div><div class="adminActions"><button class="btn light" data-edit="'+x.id+'">Düzenle</button><button class="btn light" data-del="'+x.id+'">İlanı sil</button></div></div>').join(""):'<div class="empty">Henüz ilan eklenmemiş. Sitede 0 ilan görünüyor.</div>';host.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>deleteVehicle(b.dataset.del));host.querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>editVehicle(b.dataset.edit));}
 let editingVehicleId=null;
 function editVehicle(id){const v=stock.find(x=>String(x.id)===String(id));if(!v)return;editingVehicleId=v.id;const form=$("vehicleForm");form.reset();$("carBrand").value=v.brand;$("carBrand").dispatchEvent(new Event("change"));$("carModel").value=v.model;$("carYear").value=v.year;for(const [k,val] of Object.entries(v)){if(["id","brand","model","year","photos","imgs","img","date","bodywork","paintParts","changedParts"].includes(k))continue;const el=form.elements.namedItem(k);if(el&&val!==undefined&&val!==null)el.value=Array.isArray(val)?val.join(", "):String(val);}form.elements.namedItem("photos").value=(v.imgs||[v.img]).filter(Boolean).join("\\n");if(v.bodywork)document.querySelectorAll("[data-panel]").forEach(s=>s.value=v.bodywork[s.dataset.panel]||"Orijinal");$("photoPreview").innerHTML=(v.imgs||[v.img]).filter(Boolean).map((u,i)=>'<div class="photoThumb"><img src="'+u+'"><small>Mevcut '+(i+1)+'. fotoğraf</small></div>').join("");selectedCarPhotos=[];$("vehicleMsg").textContent="Düzenleme modu açık. Kaydettiğinde mevcut ilan güncellenecek.";form.querySelector('button[type="submit"]').textContent="DEĞİŞİKLİKLERİ KAYDET";$("cancelEdit").style.display="inline-flex";form.scrollIntoView({behavior:"smooth",block:"start"});}
 function cancelVehicleEdit(){editingVehicleId=null;$("vehicleForm").reset();selectedCarPhotos=[];$("photoPreview").innerHTML="";document.querySelectorAll("[data-panel]").forEach(s=>s.value="Orijinal");$("vehicleMsg").textContent="Düzenleme iptal edildi."; $("vehicleForm").querySelector('button[type="submit"]').textContent="İLANI YAYINLA";$("cancelEdit").style.display="none";modelSelect.disabled=true;modelSelect.innerHTML='<option value="">Önce marka seçin</option>';}
